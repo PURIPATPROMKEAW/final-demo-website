@@ -37,7 +37,7 @@ ${destinationContext ? `\n[Currently Viewing Place]: ${destinationContext.name} 
 
     // Initialize the model with the latest stable model requested by user
     const model = genAI.getGenerativeModel({ 
-        model: "gemini-1.5-flash",
+        model: "gemini-2.0-flash",
         systemInstruction: systemInstruction
     });
 
