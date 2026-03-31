@@ -1,0 +1,116 @@
+ »   Warning: --build is now the default and can safely be omitted.
+​
+Netlify Build                                                 
+────────────────────────────────────────────────────────────────
+​
+> Version
+  @netlify/build 35.11.2
+​
+> Flags
+  accountId: 69c2b9aec4f81089c6d5d2fc
+  deployId: 69cbe35d8509c643dd1b9850
+​
+> Current directory
+  C:\Chula\EXPL ENG\Website_EXPL\route-planner
+​
+> Config file
+  No config file was defined: using default values.
+​
+> Context
+  production
+​
+> Using Next.js Runtime - v5.15.9
+​
+Build command from Netlify app                                
+────────────────────────────────────────────────────────────────
+​
+$ npm run build
+
+> route-planner@0.1.0 build
+> next build
+
+▲ Next.js 16.2.1 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.7s
+  Running TypeScript ...
+  Finished TypeScript in 4.3s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/6) ...
+  Generating static pages using 7 workers (1/6) 
+  Generating static pages using 7 workers (2/6) 
+  Generating static pages using 7 workers (4/6) 
+✓ Generating static pages using 7 workers (6/6) in 1006ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ƒ /api/chat
+├ ƒ /api/gemini
+└ ○ /_not-found
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+​
+(build.command completed in 13.6s)
+​
+Functions bundling                                            
+────────────────────────────────────────────────────────────────
+​
+Packaging Functions from .netlify\functions-internal directory:
+ - ___netlify-server-handler\___netlify-server-handler.mjs
+​
+​
+(Functions bundling completed in 1.7s)
+​
+Plugin "@netlify/plugin-nextjs" failed                        
+────────────────────────────────────────────────────────────────
+​
+  Error message
+  Error: Failed publishing static content
+​
+  Plugin details
+  Package:        @netlify/plugin-nextjs
+  Version:        5.15.9
+  Repository:     git+https://github.com/opennextjs/opennextjs-netlify.git
+  npm link:       https://www.npmjs.com/package/@netlify/plugin-nextjs
+  Report issues:  https://github.com/opennextjs/opennextjs-netlify/issues
+​
+  Error location
+  In "onPostBuild" event in "@netlify/plugin-nextjs" from undefined
+​
+  Resolved config
+  build:
+    command: npm run build
+    commandOrigin: ui
+    publish: C:\Chula\EXPL ENG\Website_EXPL\route-planner\.next
+    publishOrigin: ui
+  headers:
+    - for: /_next/static/*
+      values:
+        Cache-Control: public, max-age=31536000, immutable
+  headersOrigin: inline
+  plugins:
+    - inputs: {}
+      origin: default
+      package: "@netlify/plugin-nextjs"
+  redirects:
+    - from: /_next/image
+      query:
+        q: :quality
+        url: :url
+        w: :width
+      status: 200
+      to: /.netlify/images?url=:url&w=:width&q=:quality
+    - from: /_ipx/*
+      query:
+        q: :quality
+        url: :url
+        w: :width
+      status: 200
+      to: /.netlify/images?url=:url&w=:width&q=:quality
+  redirectsOrigin: inline
+ »   Error: Error while running build
