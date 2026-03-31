@@ -1,6 +1,8 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   try {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -39,7 +41,7 @@ Your response MUST be entirely in ${langStr}. DO NOT use any markdown formatting
 
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
-      model: "gemini-2.0-flash",
+      model: "gemini-2.5-flash",
       generationConfig: {
         responseMimeType: "application/json",
       },
@@ -61,10 +63,10 @@ Your response MUST be entirely in ${langStr}. DO NOT use any markdown formatting
     }
 
     return NextResponse.json(parsedResponse);
-  } catch (error) {
-    console.error("Gemini Route Error:", error);
+  } catch (error: any) {
+    console.error("Gemini Route Error:", error.message || error);
     return NextResponse.json(
-      { error: "เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่อีกครั้ง" },
+      { error: `เกิดข้อผิดพลาดภายในระบบ: ${error.message || "กรุณาลองใหม่อีกครั้ง"}` },
       { status: 500 }
     );
   }
