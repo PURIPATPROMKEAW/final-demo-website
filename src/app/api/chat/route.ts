@@ -1,6 +1,8 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: Request) {
   try {
     const { history, message, destinationContext, userLocation, language } = await req.json();
@@ -37,7 +39,7 @@ ${destinationContext ? `\n[Currently Viewing Place]: ${destinationContext.name} 
 
     // Initialize the model with the latest stable model requested by user
     const model = genAI.getGenerativeModel({ 
-        model: "gemini-2.0-flash",
+        model: "gemini-2.5-flash",
         systemInstruction: systemInstruction
     });
 
@@ -53,10 +55,10 @@ ${destinationContext ? `\n[Currently Viewing Place]: ${destinationContext.name} 
     const responseText = result.response.text();
 
     return NextResponse.json({ response: responseText });
-  } catch (error) {
-    console.error("Chat API Error:", error);
+  } catch (error: any) {
+    console.error("Chat API Error:", error.message || error);
     return NextResponse.json(
-      { error: "An internal api error occurred while chatting. Please try again." },
+      { error: `An internal api error occurred while chatting: ${error.message || "Please try again."}` },
       { status: 500 }
     );
   }
