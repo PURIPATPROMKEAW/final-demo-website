@@ -175,7 +175,7 @@ export default function RouteMap({ origin, destination, travelMode, setRouteInfo
       {/* Floating Controls (Separated from Map rendering to prevent layout shifts) */}
       <div className={cn(
         "absolute right-4 md:right-6 flex flex-col gap-3 items-end pointer-events-none z-50 transition-all duration-300",
-        isPanelOpen ? "bottom-[calc(65vh+1rem)] md:bottom-6" : "bottom-8 md:bottom-6"
+        isPanelOpen ? "hidden md:flex bottom-[calc(65vh+1rem)] md:bottom-6" : "flex bottom-8 md:bottom-6"
       )}>
         <div className="pointer-events-auto flex flex-col gap-2">
           <CustomZoomControl />
@@ -183,7 +183,9 @@ export default function RouteMap({ origin, destination, travelMode, setRouteInfo
         <Chatbot destinationContext={destination} userLocation={userLocation} onDestinationSelect={onDestinationSelect} />
       </div>
 
-      <LanguageSwitcher />
+      <div className={cn("transition-opacity duration-300", isPanelOpen ? "hidden md:block" : "block")}>
+        <LanguageSwitcher />
+      </div>
     </>
   );
 }

@@ -52,7 +52,7 @@ export default function AlertPanel({ alerts, isLoading, error }: AlertPanelProps
   };
 
   return (
-    <div className="p-5 flex flex-col overflow-hidden flex-1 relative z-20">
+    <div className="p-5 flex flex-col relative z-20">
       
       {/* Header */}
       <h2 className="text-2xl font-bold text-[#121112] mb-1.5 flex items-center gap-2 shrink-0">
@@ -64,7 +64,7 @@ export default function AlertPanel({ alerts, isLoading, error }: AlertPanelProps
       </p>
 
       {/* Rules List */}
-      <div className="overflow-y-auto pr-1 flex-1 space-y-3 custom-scrollbar relative min-h-[100px]">
+      <div className="flex-1 space-y-3 relative min-h-[100px]">
         {isLoading ? (
           <motion.div 
             initial={{ opacity: 0 }} animate={{ opacity: 1 }}

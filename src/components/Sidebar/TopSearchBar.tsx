@@ -24,10 +24,8 @@ export default function TopSearchBar({ onDestinationSelect, isExpanded }: TopSea
         onPlaceSelect={onDestinationSelect}
         placeholder={t.searchPlaceholder}
         inputClassName="pl-5 pr-12 py-3.5 text-base font-medium"
+        rightIcon={<Search className="w-5 h-5 text-[#0953e6]" strokeWidth={2.5} />}
       />
-      <div className="absolute right-0 top-0 bottom-0 w-12 flex items-center justify-center text-slate-400 pointer-events-none">
-        <Search className="w-5 h-5 text-[#0953e6]" strokeWidth={2.5} />
-      </div>
     </div>
   );
 }

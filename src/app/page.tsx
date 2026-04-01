@@ -29,6 +29,7 @@ export default function Home() {
   } | null>(null);
 
   const [activeTab, setActiveTab] = useState("search");
+  const [isExpandedMob, setIsExpandedMob] = useState(false);
 
   const [geminiData, setGeminiData] = useState<{ summary: string; alerts: string[] } | null>(null);
   const [isLoadingGemini, setIsLoadingGemini] = useState(false);
@@ -41,6 +42,7 @@ export default function Home() {
       setGeminiData(null);
       setGeminiError(null);
     }
+    setIsExpandedMob(false);
   }, [destination]);
 
   useEffect(() => {
@@ -146,18 +148,20 @@ export default function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 50 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="pointer-events-auto bg-white/95 backdrop-blur-xl 
-                    shadow-[0_-15px_40px_-10px_rgba(0,0,0,0.15)] md:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.15)] 
-                    border-t border-slate-200 md:border-t-0 md:border-x md:border-b 
-                    rounded-t-3xl md:rounded-t-none md:rounded-b-2xl 
-                    flex flex-col z-20 shrink min-h-0 
-                    fixed inset-x-0 bottom-0 top-auto 
-                    md:relative md:inset-auto
-                    h-[65vh] md:h-auto md:max-h-[calc(100vh-8rem)]
-                    w-full md:w-[376px]"
+                  className={cn(
+                    "pointer-events-auto bg-white/95 backdrop-blur-xl",
+                    "shadow-[0_-15px_40px_-10px_rgba(0,0,0,0.15)] md:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.15)]",
+                    "border-t border-slate-200 md:border-t-0 md:border-x md:border-b",
+                    "rounded-t-3xl md:rounded-t-none md:rounded-b-2xl",
+                    "flex flex-col z-20 shrink min-h-0",
+                    "fixed inset-x-0 bottom-0 top-auto",
+                    "md:relative md:inset-auto w-full md:w-[376px] transition-[height] duration-400 ease-out",
+                    isExpandedMob ? "h-[85vh] md:h-auto" : "h-[45vh] md:h-auto",
+                    "md:max-h-[calc(100vh-8rem)]"
+                  )}
                 >
                   {/* External Navigator Bar (Horizontal on Mobile, Attached Right on Desktop) */}
-                  <div className="md:absolute md:top-4 md:-right-[54px] 
+                  <div className="md:absolute md:top-4 md:-right-[54px]
                     flex flex-row md:flex-col items-center justify-around md:justify-start
                     bg-white/95 backdrop-blur-xl 
                     md:shadow-[4px_4px_10px_rgba(0,0,0,0.05)] 
@@ -167,7 +171,12 @@ export default function Home() {
                     w-full md:w-auto shrink-0 relative">
                     
                     {/* Mobile Grab Indicator */}
-                    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-[5px] bg-slate-200/80 rounded-full md:hidden"></div>
+                    <div 
+                      className="absolute -top-2 left-0 right-0 h-10 flex justify-center items-start pt-3 md:hidden cursor-pointer"
+                      onClick={() => setIsExpandedMob(!isExpandedMob)}
+                    >
+                      <div className="w-12 h-[5px] bg-slate-300 rounded-full hover:bg-slate-400 transition-colors"></div>
+                    </div>
 
                     <button onClick={() => setActiveTab("search")} className={cn("mt-2 md:mt-0 p-2 md:p-2.5 rounded-xl transition-all flex-1 md:flex-none flex justify-center", activeTab==="search" ? "bg-[#0953e6]/10 text-[#0953e6]" : "text-slate-500 hover:bg-slate-100")} title={t.search}> <Search className="w-5 h-5 md:w-5 md:h-5" /> </button>
                     <button onClick={() => setActiveTab("info")} className={cn("mt-2 md:mt-0 p-2 md:p-2.5 rounded-xl transition-all flex-1 md:flex-none flex justify-center", activeTab==="info" ? "bg-[#0953e6]/10 text-[#0953e6]" : "text-slate-500 hover:bg-slate-100")} title={t.info}> <Info className="w-5 h-5 md:w-5 md:h-5" /> </button>
@@ -178,7 +187,17 @@ export default function Home() {
                   </div>
 
                   {/* Dropdown Scrollable Container */}
-                  <div className="overflow-y-auto flex flex-col w-full h-full relative md:rounded-b-2xl custom-scrollbar pb-6 md:pb-0">
+                  <div 
+                    className="overflow-y-auto flex flex-col w-full h-full relative md:rounded-b-2xl custom-scrollbar pb-6 md:pb-0"
+                    onScroll={(e) => {
+                      const target = e.target as HTMLDivElement;
+                      if (target.scrollTop > 10 && !isExpandedMob) {
+                        setIsExpandedMob(true);
+                      } else if (target.scrollTop <= 0 && isExpandedMob) {
+                        setIsExpandedMob(false);
+                      }
+                    }}
+                  >
                     {activeTab === "search" && (
                       <>
                         <InputPanel 

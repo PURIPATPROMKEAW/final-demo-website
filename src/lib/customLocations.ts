@@ -57,7 +57,32 @@ export const customLocations: CustomLocation[] = [
     innerIconUrl: "https://cdn-icons-png.flaticon.com/128/14059/14059228.png", // ใส่_URL_รูปไอคอน_2
     imageUrl: "https://cdn.phototourl.com/free/2026-03-31-b8ce9d8e-b3b8-449f-a830-982fc7a1d1f4.jpg",
     themeColor: "#f6c822dc", // Example User Theme Color
-    description: " ถนนพญาไท เชื่อมระหว่างฝั่งคณะวิทยาศาสตร์/หอประชุม กับฝั่งคณะนิเทศศาสตร์/คณะสถาปัตยกรรมศาสตร์",
+    description: "ถนนพญาไท เชื่อมระหว่างฝั่งคณะวิทยาศาสตร์/หอประชุม กับฝั่งคณะนิเทศศาสตร์/คณะสถาปัตยกรรมศาสตร์",
     descriptionEn: "Phaya Thai Road connects the Faculty of Science/Auditorium side with the Faculty of Communication Arts/Faculty of Architecture side."
-  }
+  },
+  {
+    id: "custom_05",
+    lat: 13.7406585, // ใส่_lat_2
+    lng: 100.5298252, // ใส่_lng_2
+    shortName: "จุดขึ้นรถวินมอเตอร์ไซค์",
+    shortNameEn: "Motorcycle Taxi",
+    innerIconUrl: "https://cdn-icons-png.flaticon.com/128/5245/5245133.png", // ใส่_URL_รูปไอคอน_2
+    imageUrl: "https://cdn.phototourl.com/free/2026-04-01-b119e2c1-7ecf-4d33-a161-a86ee43a5bee.jpg",
+    themeColor: "#ff3a86ff", // Example User Theme Color
+    description: "วินหอพักนิสิต (หอใน) ถ.พญาไท",
+    descriptionEn: "Win, student dormitory, Phaya Thai Road."
+  },
+  {
+    id: "custom_06",
+    lat: 13.7428842, // ใส่_lat_2
+    lng: 100.5291932, // ใส่_lng_2
+    shortName: "จุดขึ้นรถวินมอเตอร์ไซค์",
+    shortNameEn: "Motorcycle Taxi",
+    innerIconUrl: "https://cdn-icons-png.flaticon.com/128/5245/5245133.png", // ใส่_URL_รูปไอคอน_2
+    imageUrl: "https://cdn.phototourl.com/free/2026-04-01-71f836d2-76e8-4383-909c-90b19d73815c.jpg",
+    themeColor: "#ff3a86ff", // Example User Theme Color
+    description: " วินจุฬาซอย 2 ถนนพญาไท",
+    descriptionEn: "Win Chula Soi 2, Phaya Thai Road"
+  },
+
 ];

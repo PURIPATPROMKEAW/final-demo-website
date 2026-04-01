@@ -22,7 +22,7 @@ export default function Chatbot({ destinationContext, userLocation, onDestinatio
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,16 +60,16 @@ export default function Chatbot({ destinationContext, userLocation, onDestinatio
       });
 
       const data = await res.json();
-      
+
       if (!res.ok) {
         throw new Error(data.error || "Failed to fetch response");
       }
 
       let responseText = data.response;
-      
+
       const actionRegex = /\[ACTION:\s*SET_DESTINATION,\s*LOCATION:\s*["']?([^"\]]+?)["']?\]/i;
       const match = responseText.match(actionRegex);
-      
+
       if (match && onDestinationSelect) {
         const locationName = match[1].trim();
         responseText = responseText.replace(actionRegex, '').trim();
@@ -111,7 +111,7 @@ export default function Chatbot({ destinationContext, userLocation, onDestinatio
                 <Sparkles size={18} />
                 <h3 className="font-semibold text-sm">KnowWhere AI</h3>
               </div>
-              <button 
+              <button
                 onClick={() => setIsOpen(false)}
                 className="p-1 hover:bg-white/20 rounded-lg transition-colors"
                 aria-label="Close Chat"
@@ -128,12 +128,12 @@ export default function Chatbot({ destinationContext, userLocation, onDestinatio
                   <div>
                     <p className="text-sm font-medium text-slate-700">{t.chatWelcomeTitle}</p>
                     <p className="text-xs mt-1">
-                      {destinationContext 
-                        ? `${t.chatContextAsk1} "${destinationContext.name}" ${t.chatContextAsk2}` 
+                      {destinationContext
+                        ? `${t.chatContextAsk1} "${destinationContext.name}" ${t.chatContextAsk2}`
                         : t.chatFallbackAsk}
                     </p>
                   </div>
-                  
+
                   {/* Quick Actions for empty state */}
                   {destinationContext && (
                     <div className="flex flex-wrap gap-2 justify-center mt-4">
@@ -155,17 +155,16 @@ export default function Chatbot({ destinationContext, userLocation, onDestinatio
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-sm ${msg.role === 'user' ? 'bg-slate-200 text-slate-600' : 'bg-gradient-to-br from-[#0953e6] to-[#0bc6e3] text-white'}`}>
                       {msg.role === 'user' ? <User size={16} /> : <Bot size={16} />}
                     </div>
-                    <div className={`px-4 py-2.5 rounded-2xl text-sm shadow-sm whitespace-pre-line leading-relaxed ${
-                      msg.role === 'user' 
-                        ? 'bg-gradient-to-br from-[#0953e6] to-[#0bc6e3] text-white rounded-tr-sm' 
+                    <div className={`px-4 py-2.5 rounded-2xl text-sm shadow-sm whitespace-pre-line leading-relaxed ${msg.role === 'user'
+                        ? 'bg-gradient-to-br from-[#0953e6] to-[#0bc6e3] text-white rounded-tr-sm'
                         : 'bg-white text-slate-700 border border-slate-100 rounded-tl-sm'
-                    }`}>
+                      }`}>
                       {msg.parts[0].text}
                     </div>
                   </div>
                 ))
               )}
-              
+
               {isLoading && (
                 <div className="flex gap-3 max-w-[85%] self-start">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0953e6] to-[#0bc6e3] text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -183,7 +182,7 @@ export default function Chatbot({ destinationContext, userLocation, onDestinatio
 
             {/* Input Area */}
             <div className="p-3 bg-white border-t border-slate-100">
-              <form 
+              <form
                 onSubmit={(e) => { e.preventDefault(); handleSendMessage(input); }}
                 className="flex items-center gap-2 relative"
               >

@@ -27,7 +27,7 @@ export default function InfoPanel({ destination, geminiData, isLoading, error }:
     || t.defaultDescFallback;
 
   return (
-    <div className="flex flex-col overflow-hidden flex-1 relative z-20">
+    <div className="flex flex-col relative z-20">
       
       {/* Header Name */}
       <div className="p-5 pb-3 bg-white/95 shrink-0 z-10">
@@ -52,7 +52,7 @@ export default function InfoPanel({ destination, geminiData, isLoading, error }:
       </div>
 
       {/* Content Area */}
-      <div className="p-5 overflow-y-auto flex-1 custom-scrollbar">
+      <div className="p-5 flex-1">
         <div className="flex items-center gap-2 mb-3">
           <Info className="w-5 h-5 text-[#0953e6]" />
           <h3 className="font-bold text-[#121112]">{t.infoHistoryTitle}</h3>

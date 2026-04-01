@@ -15,6 +15,7 @@ interface HybridAutocompleteProps {
   defaultValue?: string;
   className?: string;
   inputClassName?: string;
+  rightIcon?: React.ReactNode;
 }
 
 type PredictionResult = 
@@ -27,7 +28,8 @@ export default function HybridAutocomplete({
   icon, 
   defaultValue = "", 
   className,
-  inputClassName
+  inputClassName,
+  rightIcon
 }: HybridAutocompleteProps) {
   const { language } = useLanguage();
   const [inputValue, setInputValue] = useState(defaultValue);
@@ -177,6 +179,15 @@ export default function HybridAutocomplete({
             if (!e.target.value) onPlaceSelect(null);
           }}
           onFocus={() => setIsOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (inputValue) {
+                onPlaceSelect({ name: inputValue } as google.maps.places.PlaceResult);
+                setIsOpen(false);
+              }
+            }
+          }}
           placeholder={placeholder}
           className={cn(
             "w-full bg-transparent focus:outline-none text-[#121112] placeholder-slate-400 disabled:opacity-50",
@@ -184,6 +195,21 @@ export default function HybridAutocomplete({
           )}
           disabled={isLoadingDetails}
         />
+        {rightIcon && (
+          <button
+            type="button"
+            className="absolute right-0 top-0 bottom-0 w-12 flex items-center justify-center text-slate-400 hover:text-[#0953e6] transition-colors"
+            onClick={(e) => {
+              e.preventDefault();
+              if (inputValue) {
+                onPlaceSelect({ name: inputValue } as google.maps.places.PlaceResult);
+                setIsOpen(false);
+              }
+            }}
+          >
+            {rightIcon}
+          </button>
+        )}
         {isLoadingDetails && (
           <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0953e6]">
             <Loader2 className="w-4 h-4 animate-spin" />
