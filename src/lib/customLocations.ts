@@ -81,8 +81,20 @@ export const customLocations: CustomLocation[] = [
     innerIconUrl: "https://cdn-icons-png.flaticon.com/128/5245/5245133.png", // ใส่_URL_รูปไอคอน_2
     imageUrl: "https://cdn.phototourl.com/free/2026-04-01-71f836d2-76e8-4383-909c-90b19d73815c.jpg",
     themeColor: "#ff3a86ff", // Example User Theme Color
-    description: " วินจุฬาซอย 2 ถนนพญาไท",
+    description: "วินจุฬาซอย 2 ถนนพญาไท",
     descriptionEn: "Win Chula Soi 2, Phaya Thai Road"
   },
+  {
+    id: "custom_07",
+    lat: 13.737938074278711, // ใส่_lat_2
+    lng: 100.52646462129576, // ใส่_lng_2
+    shortName: "ห้องน้ำ",
+    shortNameEn: "Toilet",
+    innerIconUrl: "https://cdn-icons-png.flaticon.com/128/6543/6543661.png", // ใส่_URL_รูปไอคอน_2
+    imageUrl: "https://cdn.phototourl.com/free/2026-04-05-08feb171-5543-49ff-a155-281974c69d48.png",
+    themeColor: "#1c51f0ff", // Example User Theme Color
+    description: "ห้องน้ำสาธารณะ สนามกีฬาจุฬาลงกรณ์ มหาวิทยาลัย",
+    descriptionEn: "Public restrooms at Chulalongkorn University Stadium"
+  }
 
 ];
