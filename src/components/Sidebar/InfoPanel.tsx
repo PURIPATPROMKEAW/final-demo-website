@@ -15,20 +15,20 @@ interface InfoPanelProps {
 export default function InfoPanel({ destination, geminiData, isLoading, error }: InfoPanelProps) {
   const { t } = useLanguage();
 
-  const photoUrl = destination?.photos && destination.photos.length > 0 
-    ? destination.photos[0].getUrl({ maxWidth: 800 }) 
+  const photoUrl = destination?.photos && destination.photos.length > 0
+    ? destination.photos[0].getUrl({ maxWidth: 800 })
     : "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=2000&auto=format&fit=crop";
 
   const name = destination?.name || t.selectedPlaceFallback;
-  
+
   // Use google places editorial summary if available, otherwise mock text
   // @ts-expect-error editorial_summary might not be typed
-  const description = destination?.editorial_summary?.overview 
+  const description = destination?.editorial_summary?.overview
     || t.defaultDescFallback;
 
   return (
     <div className="flex flex-col relative z-20">
-      
+
       {/* Header Name */}
       <div className="p-5 pb-3 bg-white/95 shrink-0 z-10">
         <h2 className="text-xl font-bold text-[#121112] mb-1.5 leading-tight line-clamp-2">
@@ -44,9 +44,9 @@ export default function InfoPanel({ destination, geminiData, isLoading, error }:
 
       {/* Header Image */}
       <div className="relative w-full h-[180px] shrink-0 bg-slate-100">
-        <img 
-          src={photoUrl} 
-          alt={name} 
+        <img
+          src={photoUrl}
+          alt={name}
           className="w-full h-full object-cover"
         />
       </div>
@@ -57,11 +57,11 @@ export default function InfoPanel({ destination, geminiData, isLoading, error }:
           <Info className="w-5 h-5 text-[#0953e6]" />
           <h3 className="font-bold text-[#121112]">{t.infoHistoryTitle}</h3>
         </div>
-        
+
         <div className="relative min-h-[100px]">
           <AnimatePresence mode="wait">
             {isLoading ? (
-              <motion.div 
+              <motion.div
                 key="loading"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -72,7 +72,7 @@ export default function InfoPanel({ destination, geminiData, isLoading, error }:
                 <span className="text-xs">{t.analyzingData}</span>
               </motion.div>
             ) : error ? (
-              <motion.div 
+              <motion.div
                 key="error"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -82,7 +82,7 @@ export default function InfoPanel({ destination, geminiData, isLoading, error }:
                 {error}
               </motion.div>
             ) : geminiData?.summary ? (
-              <motion.p 
+              <motion.p
                 key="gemini"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -92,7 +92,7 @@ export default function InfoPanel({ destination, geminiData, isLoading, error }:
                 {geminiData.summary}
               </motion.p>
             ) : (
-              <motion.p 
+              <motion.p
                 key="fallback"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -114,7 +114,7 @@ export default function InfoPanel({ destination, geminiData, isLoading, error }:
           </div>
         )}
       </div>
-      
+
     </div>
   );
 }

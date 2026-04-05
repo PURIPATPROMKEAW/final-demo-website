@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { APIProvider } from "@vis.gl/react-google-maps";
 import { AnimatePresence, motion } from "framer-motion";
 import RouteMap from "@/components/Map/RouteMap";
@@ -30,6 +30,15 @@ export default function Home() {
 
   const [activeTab, setActiveTab] = useState("search");
   const [isExpandedMob, setIsExpandedMob] = useState(false);
+  const isTransitioningRef = useRef(false);
+
+  const handleSetExpanded = (val: boolean) => {
+    setIsExpandedMob(val);
+    isTransitioningRef.current = true;
+    setTimeout(() => {
+      isTransitioningRef.current = false;
+    }, 450);
+  };
 
   const [geminiData, setGeminiData] = useState<{ summary: string; alerts: string[] } | null>(null);
   const [isLoadingGemini, setIsLoadingGemini] = useState(false);
@@ -42,7 +51,7 @@ export default function Home() {
       setGeminiData(null);
       setGeminiError(null);
     }
-    setIsExpandedMob(false);
+    handleSetExpanded(false);
   }, [destination]);
 
   useEffect(() => {
@@ -173,7 +182,7 @@ export default function Home() {
                     {/* Mobile Grab Indicator */}
                     <div 
                       className="absolute -top-2 left-0 right-0 h-10 flex justify-center items-start pt-3 md:hidden cursor-pointer"
-                      onClick={() => setIsExpandedMob(!isExpandedMob)}
+                      onClick={() => handleSetExpanded(!isExpandedMob)}
                     >
                       <div className="w-12 h-[5px] bg-slate-300 rounded-full hover:bg-slate-400 transition-colors"></div>
                     </div>
@@ -190,29 +199,32 @@ export default function Home() {
                   <div 
                     className="overflow-y-auto flex flex-col w-full h-full relative md:rounded-b-2xl custom-scrollbar pb-6 md:pb-0"
                     onScroll={(e) => {
+                      if (isTransitioningRef.current) return;
                       const target = e.target as HTMLDivElement;
                       if (target.scrollTop > 10 && !isExpandedMob) {
-                        setIsExpandedMob(true);
+                        handleSetExpanded(true);
                       } else if (target.scrollTop <= 0 && isExpandedMob) {
-                        setIsExpandedMob(false);
+                        handleSetExpanded(false);
                       }
                     }}
                   >
-                    {activeTab === "search" && (
-                      <>
-                        <InputPanel 
-                          onOriginSelect={setOrigin}
-                          onDestinationSelect={setDestination}
-                          travelMode={travelMode}
-                          setTravelMode={setTravelMode}
-                          userLocation={userLocation}
-                          destination={destination}
-                        />
-                        <StepByStep routeInfo={routeInfo} origin={origin} destination={destination} travelMode={travelMode} />
-                      </>
-                    )}
-                    {activeTab === "info" && <InfoPanel destination={destination} geminiData={geminiData} isLoading={isLoadingGemini} error={geminiError} />}
-                    {activeTab === "alert" && <AlertPanel alerts={geminiData?.alerts} isLoading={isLoadingGemini} error={geminiError} />}
+                    <div className="flex flex-col min-h-[calc(85vh+20px)] md:min-h-0 w-full">
+                      {activeTab === "search" && (
+                        <>
+                          <InputPanel 
+                            onOriginSelect={setOrigin}
+                            onDestinationSelect={setDestination}
+                            travelMode={travelMode}
+                            setTravelMode={setTravelMode}
+                            userLocation={userLocation}
+                            destination={destination}
+                          />
+                          <StepByStep routeInfo={routeInfo} origin={origin} destination={destination} travelMode={travelMode} />
+                        </>
+                      )}
+                      {activeTab === "info" && <InfoPanel destination={destination} geminiData={geminiData} isLoading={isLoadingGemini} error={geminiError} />}
+                      {activeTab === "alert" && <AlertPanel alerts={geminiData?.alerts} isLoading={isLoadingGemini} error={geminiError} />}
+                    </div>
                   </div>
                 </motion.div>
               )}
